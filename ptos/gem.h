@@ -22,20 +22,44 @@ short appl_exit(void);
 short appl_find(const char *name);
 short appl_getinfo(short type, short *out1, short *out2, short *out3, short *out4);
 short appl_init(void);
+#ifdef PTOS_AES_NATIVE_MESSAGES
+int32_t appl_read(uint8_t *data, size_t capacity);
+int32_t appl_write(int16_t id, uint32_t name, const uint8_t *data, size_t size);
+int32_t appl_broadcast(uint32_t name, const uint8_t *data, size_t size);
+int32_t evnt_mesag(struct AES_MESSAGE_INFO *message);
+int32_t evnt_multi(uint32_t flags, const struct EVNT_MULTI_OPTS *opts, struct EVNT_MULTI_OUTPUT *out);
+short appl_read_16(short id, short length, void *buffer);
+short appl_write_16(short id, short length, void *buffer);
+short appl_broadcast_16(const void *message);
+short evnt_mesag_16(short message[8]);
+short evnt_multi_16(short events, short clicks, short button_mask, short button_state,
+                     short m1_leave, short m1_x, short m1_y, short m1_w, short m1_h,
+                     short m2_leave, short m2_x, short m2_y, short m2_w, short m2_h,
+                     short message[], unsigned long interval, short *mx, short *my,
+                     short *buttons, short *modifiers, short *key, short *click_count);
+#if defined(AES_LEGACY_API) && !defined(GEMLIB_BUILDING_BINDINGS)
+#define appl_read appl_read_16
+#define appl_write appl_write_16
+#define appl_broadcast appl_broadcast_16
+#define evnt_mesag evnt_mesag_16
+#define evnt_multi evnt_multi_16
+#endif
+#else
 short appl_read(short id, short length, void *buffer);
-short appl_search(short mode, char *name, short *type, short *id);
 short appl_write(short id, short length, void *buffer);
-short appl_yield(void);
-short evnt_button(short clicks, short mask, short state, short *mx, short *my, short *buttons, short *modifiers);
-short evnt_dclick(short rate, short set);
-short evnt_keybd(void);
 short evnt_mesag(short message[8]);
-short evnt_mouse(short leave, short x, short y, short width, short height, short *mx, short *my, short *buttons, short *modifiers);
 short evnt_multi(short events, short clicks, short button_mask, short button_state,
                  short m1_leave, short m1_x, short m1_y, short m1_w, short m1_h,
                  short m2_leave, short m2_x, short m2_y, short m2_w, short m2_h,
                  short message[], unsigned long interval, short *mx, short *my,
                  short *buttons, short *modifiers, short *key, short *click_count);
+#endif
+short appl_search(short mode, char *name, short *type, short *id);
+short appl_yield(void);
+short evnt_button(short clicks, short mask, short state, short *mx, short *my, short *buttons, short *modifiers);
+short evnt_dclick(short rate, short set);
+short evnt_keybd(void);
+short evnt_mouse(short leave, short x, short y, short width, short height, short *mx, short *my, short *buttons, short *modifiers);
 short evnt_timer(unsigned long interval);
 short form_alert(short default_button, const char *alert);
 short form_button(OBJECT *tree, short object, short clicks, short *next);
