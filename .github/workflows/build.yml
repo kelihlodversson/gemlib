@@ -4,7 +4,7 @@ on:
   push:
     branches: [ master ]
   pull_request:
-    branches: [ master ]
+    branches: [ master, feature/1147-native-aes-messaging ]
 
 jobs:
   build:
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: kelihlodversson/pTOS
-          ref: b7b1c0d2ba917b2e1e20ae43a49b3290d4464b23
+          ref: d2ca613c3bbfccf427d116f05de326c98839e89a
           path: ptos-sdk
       - name: Build native x32 bindings
         run: |
@@ -55,6 +55,9 @@ jobs:
           grep ' appl_init$' bindings.symbols
           grep ' shel_readve$' bindings.symbols
           grep ' shel_writeve$' bindings.symbols
+          for name in open close getnxtfile evnt do set_flags; do
+            grep " fslx_${name}$" bindings.symbols
+          done
           if grep ' mt_' bindings.symbols; then exit 1; fi
       - name: Exercise binding ownership and forwarding
         run: |
