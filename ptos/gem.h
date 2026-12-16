@@ -69,6 +69,18 @@ short form_dial(short kind, short sx, short sy, short sw, short sh, short x, sho
 short form_do(OBJECT *tree, short start);
 short form_error(short error);
 short form_keybd(OBJECT *tree, short object, short proposed, short key, short *next, short *remaining);
+XFSL_DIALOG *fslx_open(const char *title, short x, short y, short *handle,
+    char *path, short pathlen, char *name, short namelen, const char *patterns,
+    XFSL_FILTER filter, char *paths, short sort, short flags);
+short fslx_close(XFSL_DIALOG *dialog);
+short fslx_getnxtfile(XFSL_DIALOG *dialog, char *name);
+short fslx_evnt(XFSL_DIALOG *dialog, EVNT *event, char *path, char *name,
+    short *button, short *nfiles, short *sort, char **pattern);
+XFSL_DIALOG *fslx_do(const char *title, char *path, short pathlen, char *name,
+    short namelen, const char *patterns, XFSL_FILTER filter, char *paths, short *sort,
+    short flags, short *button, short *nfiles, char **pattern);
+short fslx_set_flags(short flags, short *old);
+
 short fsel_exinput(char *path, char *selection, short *button, const char *title);
 short fsel_input(char *path, char *selection, short *button);
 short graf_dragbox(short w, short h, short x, short y, short bx, short by, short bw, short bh, short *rx, short *ry);
