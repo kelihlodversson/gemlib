@@ -22,7 +22,7 @@ AR = $(patsubst %gcc,%ar,$(PTOS_CC_$(ARCH)))
 endif
 PTOS_CFLAGS = $(PTOS_FLAGS_$(ARCH)) -std=gnu90 -Os -ffreestanding \
               -fno-builtin -fno-stack-protector -ffunction-sections -fdata-sections \
-              -Wall -Wextra -Werror -MMD -MP -Iptos -I$(PTOS_INCLUDE)
+              -Wall -Wextra -Werror -MMD -MP -Iptos -I$(PTOS_INCLUDE) -DGEMLIB_BUILDING_BINDINGS
 PTOS_SOURCES = $(wildcard ptos/*.c)
 PTOS_OBJECTS = $(patsubst ptos/%.c,$(PTOS_BUILD)/%.o,$(PTOS_SOURCES))
 

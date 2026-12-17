@@ -7,6 +7,12 @@ static short closed = 1;
 static const char program[] = "C:\\APP.PRG";
 static char *const input_args[] = { "alias", "", 0 }, *const input_env[] = {0};
 static const char *const original_args[] = { "alias", "", 0 }, *const original_env[] = {0};
+short mt_fslx_set_flags(short flags, short *old, AESGLOBAL *global)
+{
+    received = global;
+    *old = SHOW8P3;
+    return flags == 0;
+}
 short mt_appl_init(AESGLOBAL *global)
 {
     received = global;
@@ -46,12 +52,15 @@ short wind_find(short x, short y) { return x + y; }
 int main(void)
 {
     AESGLOBAL other = { 0 };
+    short old_flags = 0;
     GRECT a = { 10,20,30,40 }, b = { 20,30,40,50 };
     const char *path;
     const char *const *argv, *const *envp;
     if (gl_apid != -1 || aes_global.ap_id != -1 || gl_ap_version) return 1;
     aes_global.ap_private = 0x12345678L;
     if (appl_init() != 17 || received != &aes_global || gl_apid != 17 || gl_ap_version != 0x400) return 2;
+    received = 0;
+    if (!fslx_set_flags(0,&old_flags) || old_flags != SHOW8P3 || received != &aes_global) return 14;
     if (wind_create(1,2,3,4,5) != 23 || received != &aes_global) return 3;
     if (!shel_readve(&path,&argv,&envp) || received != &aes_global ||
         path != program || argv != original_args || envp != original_env) return 12;
